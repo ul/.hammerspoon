@@ -4,7 +4,6 @@ require("clipboard_actions")
 -- N.B. clipboard_sequences sets up own bindings
 -- require("clipboard_sequences")
 require("misc")
-require("paper")
 notifications = require("notifications")
 
 hs.hotkey.bind(hyper, "N", notifications.activate)
@@ -12,6 +11,7 @@ hs.hotkey.bind(hyper, "N", notifications.activate)
 bindApps(
     {
         a = "Anytype",
+        c = "Claude",
         e = "/Users/rprakapchuk/Applications/Home Manager Apps/Emacs.app",
         i = "IntelliJ IDEA",
         l = "Slack",

@@ -11,9 +11,27 @@ function bindActions(keyToAction)
     end
 end
 
+-- Absolute path: Hammerspoon does not inherit the login shell PATH, so
+-- ~/.local/bin is not on it.
+local OMNIWMCTL = os.getenv("HOME") .. "/.local/bin/omniwmctl"
+
+-- Scroll the focused column to the centre of the screen. OmniWM's niri layout
+-- keeps columns in a horizontal strip, so a focused window can sit at an edge.
+local function centerWindow()
+    hs.task.new(
+        OMNIWMCTL,
+        function(exitCode, _, stdErr)
+            if exitCode ~= 0 then
+                hs.alert.show("omniwmctl center-column failed: " .. (stdErr or ""))
+            end
+        end,
+        {"command", "center-column"}
+    ):start()
+end
+
 -- Bind meh-{key} to focus specific application.
 -- appName must be as in Dock tooltip, not as a title in Menu Bar.
--- Double press within 500ms will center the window using PaperWM.
+-- Double press within 500ms will center the window using OmniWM.
 function bindApp(key, appName)
     local lastPressTime = 0
     local doubleClickThreshold = 0.5 -- 500ms
@@ -27,11 +45,7 @@ function bindApp(key, appName)
             
             if timeDiff <= doubleClickThreshold then
                 -- Double press detected - center window
-                if PaperWM and PaperWM.windows and PaperWM.windows.centerWindow then
-                    PaperWM.windows.centerWindow()
-                else
-                    hs.alert.show("PaperWM center_window not available")
-                end
+                centerWindow()
             else
                 -- Single press - focus app
                 hs.application.launchOrFocus(appName)
