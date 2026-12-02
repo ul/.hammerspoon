@@ -5,6 +5,7 @@ require("clipboard_actions")
 -- require("clipboard_sequences")
 require("misc")
 notifications = require("notifications")
+claudeLaunch = require("claude_launch")
 
 hs.hotkey.bind(hyper, "N", notifications.activate)
 
@@ -23,6 +24,7 @@ bindApps(
 
 bindActions(
     {
+        c = claudeLaunch.start,
         g = goURL,
         j = goJ,
         k = toggleCoffee
