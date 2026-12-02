@@ -12,7 +12,8 @@ hs.hotkey.bind(hyper, "N", notifications.activate)
 bindApps(
     {
         a = "Anytype",
-        c = "Claude",
+        c = "ChatGPT",
+        d = "Claude",
         e = "/Users/rprakapchuk/Applications/Home Manager Apps/Emacs.app",
         i = "IntelliJ IDEA",
         l = "Slack",
@@ -24,9 +25,10 @@ bindApps(
 
 bindActions(
     {
+        -- g = goURL,
+        -- j = goJ,
         c = claudeLaunch.start,
-        g = goURL,
-        j = goJ,
+        e = centerMouseInWindow,
         k = toggleCoffee
     }
 )
